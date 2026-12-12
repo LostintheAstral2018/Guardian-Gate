@@ -360,7 +360,13 @@ driver:RegisterEvent('ADDON_LOADED'); driver:SetScript('OnEvent',function(_,even
  state=G.new(GuardianGateDB,time); GuardianGateDB=state.db
  db=state.db; driver:RegisterEvent('PLAYER_LOGIN')
  local events={}; for e in pairs(G.events) do events[#events+1]=e end
- if type(ChatFrame_AddMessageEventFilter)=='function' then for _,e in ipairs(events) do if pcall(ChatFrame_AddMessageEventFilter,e,filter) then registered=registered+1 end end end
+ local addFilter=ChatFrameUtil and ChatFrameUtil.AddMessageEventFilter
+ if type(addFilter)~='function' then addFilter=ChatFrame_AddMessageEventFilter end
+ if type(addFilter)=='function' then
+  for _,e in ipairs(events) do
+   if pcall(addFilter,e,filter) then registered=registered+1 end
+  end
+ end
  for e in pairs(advisoryEvents) do if pcall(driver.RegisterEvent,driver,e) then advisories=advisories+1 end end
  SLASH_GUARDIANGATE1='/ggate'; SlashCmdList.GUARDIANGATE=open
  nextBreak=GetTime()+state.db.schedule.breakMinutes*60

@@ -119,6 +119,11 @@ assert(total==15)
 local oldDate=date
 function date(fmt) if fmt=='%Y-%j' then return '2026-347' end; return oldDate(fmt) end
 SlashCmdList.GUARDIANGATE(); assert(GuardianGateDB.stats.today==0)
+ChatFrameUtil={AddMessageEventFilter=ChatFrame_AddMessageEventFilter}
 ChatFrame_AddMessageEventFilter=nil
+filters={}
+reload()
+for event in pairs(G.events) do assert(filters[event], 'Missing namespaced hook for '..event) end
+ChatFrameUtil=nil
 reload(); click('My rules'); click('Back')
 print('All chat hooks, restricted placeholders, date rollover and missing API passed')
