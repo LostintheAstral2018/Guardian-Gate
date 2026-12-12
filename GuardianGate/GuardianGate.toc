@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: Guardian Gate
+## Notes: LITA family safety - development preview
+## Author: Lost in the Astral LLC
+## Version: 0.3.0-alpha
+## SavedVariablesPerCharacter: GuardianGateDB
+## IconTexture: Interface/AddOns/GuardianGate/Media/Symbol
+Core.lua
+Policies.lua
+Client.lua

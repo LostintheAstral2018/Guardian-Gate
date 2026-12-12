@@ -1,0 +1,10 @@
+Core assertions passed
+Policy assertions passed
+|cffe0bd78Guardian Gate|r: Development build loaded. /ggate opens settings. Chat hooks: 15 (not live verified).
+Mock client journey passed
+|cffe0bd78Guardian Gate|r: Development build loaded. /ggate opens settings. Chat hooks: 15 (not live verified).
+|cffe0bd78Guardian Gate|r: Development build loaded. /ggate opens settings. Chat hooks: 15 (not live verified).
+|cffe0bd78Guardian Gate|r: Development build loaded. /ggate opens settings. Chat hooks: 15 (not live verified).
+|cffe0bd78Guardian Gate|r: Development build loaded. /ggate opens settings. Chat hooks: 15 (not live verified).
+|cffe0bd78Guardian Gate|r: Development build loaded. /ggate opens settings. Chat hooks: 15 (not live verified).
+Reload, legacy settings, PIN change and interruptions passed
