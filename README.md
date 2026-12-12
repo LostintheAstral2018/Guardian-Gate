@@ -1,6 +1,6 @@
 # Guardian Gate · 0.4.0-beta.1
 
-Private first client-test source for Lost in the Astral. Target WoW Forever 1.60.1, interface 16001. No live-client results yet. No GitHub Actions or published releases.
+Source-visible first client-test source for Lost in the Astral. Target WoW Forever 1.60.1, interface 16001. No live WoW test results, published release, or downloadable build are available. See [LICENSE](LICENSE) for rights and permissions.
 
 First login starts parent PIN setup, preset selection and family rules. Saving locks the parent controls and opens the child guide. Returning players see My Gate. Use /ggate to reopen.
 
