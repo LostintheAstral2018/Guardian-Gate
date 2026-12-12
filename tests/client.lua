@@ -16,6 +16,7 @@ function ChatFrame_AddMessageEventFilter(e,f) filters[e]=f end
 SlashCmdList={}; UIParent=obj()
 assert(loadfile('GuardianGate/Core.lua'))('GuardianGate',G)
 assert(loadfile('GuardianGate/Policies.lua'))('GuardianGate',G)
+assert(loadfile('GuardianGate/Family.lua'))('GuardianGate',G)
 assert(loadfile('GuardianGate/Client.lua'))('GuardianGate',G)
 function methods:GetWidth() return 1280 end
 function methods:GetHeight() return 720 end
@@ -72,3 +73,51 @@ pin('1111'); click('Little Adventurer'); click('Save & hand over'); reload()
 assert(find('Show me my gate')); click('Show me my gate'); reload()
 assert(find('Parents'))
 print('Reload, legacy settings, PIN change and interruptions passed')
+function date(format) return ({['%Y-%j']='2026-346',['%Y-%W']='2026-49',['%H']='14'})[format] end
+driver:OnUpdate(181)
+assert(GuardianGateDB.stats.today==3)
+click('Adventure guide'); click('A stranger offers free gold'); click('Back'); click('Back')
+click('Parents'); pin('1111'); click('Family tools'); click('Diagnostics'); click('Back')
+click('Back up rules'); click('Restore rules'); click('Restore')
+click('Set recovery code')
+edits[1]:SetText('82371645'); edits[2]:SetText('82371645'); click('Save recovery code')
+click('Back'); click('Lock settings'); click('Parents'); click('Use recovery code')
+edits[1]:SetText('82371645'); edits[2]:SetText('0001'); edits[3]:SetText('0001')
+click('Reset PIN'); pin('0001')
+click('Family tools'); click('Switch player'); click('Player 2')
+assert(GuardianGateDB.slot==2 and GuardianGateDB.stats.today==0)
+click('Show me my gate'); click('Parents'); pin('0001'); click('Family tools')
+click('Switch player'); click('Player 1'); click('Show me my gate')
+assert(GuardianGateDB.stats.today==3)
+click('Parents'); pin('0001'); click('Family tools'); click('Set recovery code')
+edits[1]:SetText('12345678'); now=now+121; driver:OnUpdate(1)
+assert(not find('Save recovery code') and edits[1]:GetText()=='')
+print('Family UI, education, timer and expiry tests passed')
+pin('0001'); click('Family tools'); click('Family reminders')
+edits[1]:SetText('300'); click('Save gold reminder')
+assert(GuardianGateDB.schedule.gold==300)
+click('Report retention: 30 days'); assert(GuardianGateDB.schedule.retention==90)
+click('Back'); click('Back'); click('Settings'); click('Trusted players')
+for i=1,5 do edits[1]:SetText('Friend'..i); click('Add') end
+click('Next'); click('Previous'); click('Back'); click('Done'); click('Lock settings')
+driver:OnEvent('MERCHANT_SHOW')
+assert(GuardianGateDB.stats.financeAlerts==1)
+print('Reminder settings and paged trusted names passed')
+local secret={}
+function issecretvalue(value) return value==secret end
+assert(filters.CHAT_MSG_WHISPER(nil,'CHAT_MSG_WHISPER','hi',secret))
+assert(filters.CHAT_MSG_WHISPER(nil,'CHAT_MSG_WHISPER','www.example.org',secret))
+assert(filters.CHAT_MSG_SAY(nil,'CHAT_MSG_SAY',secret,'Nobody'))
+assert(GuardianGateDB.stats.unreadable==1)
+local total=0
+for event,fn in pairs(filters) do
+ total=total+1
+ assert(fn(nil,event,'hello','Nobody')==true)
+end
+assert(total==15)
+local oldDate=date
+function date(fmt) if fmt=='%Y-%j' then return '2026-347' end; return oldDate(fmt) end
+SlashCmdList.GUARDIANGATE(); assert(GuardianGateDB.stats.today==0)
+ChatFrame_AddMessageEventFilter=nil
+reload(); click('My rules'); click('Back')
+print('All chat hooks, restricted placeholders, date rollover and missing API passed')

@@ -1,10 +1,13 @@
+Gate 1024 1024 24 bit
+Symbol 256 256 32 bit
 Core assertions passed
 Policy assertions passed
-|cffe0bd78Guardian Gate|r: Development build loaded. /ggate opens settings. Chat hooks: 15 (not live verified).
+Family profile, backup, recovery, allowance and integrity tests passed
+Retention, limits and 10000-message regression passed
 Mock client journey passed
-|cffe0bd78Guardian Gate|r: Development build loaded. /ggate opens settings. Chat hooks: 15 (not live verified).
-|cffe0bd78Guardian Gate|r: Development build loaded. /ggate opens settings. Chat hooks: 15 (not live verified).
-|cffe0bd78Guardian Gate|r: Development build loaded. /ggate opens settings. Chat hooks: 15 (not live verified).
-|cffe0bd78Guardian Gate|r: Development build loaded. /ggate opens settings. Chat hooks: 15 (not live verified).
-|cffe0bd78Guardian Gate|r: Development build loaded. /ggate opens settings. Chat hooks: 15 (not live verified).
 Reload, legacy settings, PIN change and interruptions passed
+Family UI, education, timer and expiry tests passed
+|cffe0bd78Guardian Gate|r: Check prices and family spending rules before purchasing. Ask before spending 300 gold or more.
+Reminder settings and paged trusted names passed
+|cffe0bd78Guardian Gate|r: Some chat filters are unavailable. Check Parent Center.
+All chat hooks, restricted placeholders, date rollover and missing API passed

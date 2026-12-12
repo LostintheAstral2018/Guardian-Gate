@@ -1,9 +1,19 @@
-# Guardian Gate · 0.3.0-alpha
+# Guardian Gate · 0.4.0-beta.1
 
-Private development source for Lost in the Astral. Target client: WoW Forever 1.60.1 (16001). Keep private throughout alpha. No GitHub Actions, packaged builds or releases during alpha.
+Private first client-test source for Lost in the Astral. Target WoW Forever 1.60.1, interface 16001. No live-client results yet. No GitHub Actions or published releases.
 
-First login starts parent PIN setup, profile selection and family rules. Saving locks parent controls and opens the child's introduction. Returning players see My Gate. Use /ggate to reopen. Settings are character-specific.
+First login starts parent PIN setup, preset selection and family rules. Saving locks the parent controls and opens the child guide. Returning players see My Gate. Use /ggate to reopen.
 
-This addon filters supported incoming chat displays and offers reminders. It cannot enforce account controls or prevent play. The local PIN discourages casual settings changes. Saved files can be edited and the addon can be disabled. No conversation history is saved.
+## What to expect
 
-Run each of tests/core.lua, tests/policies.lua and tests/client.lua from the repository root using Lua 5.1. The client test uses simulated frames and events. Actual client compatibility, screen layout, chat coverage and timing remain unverified. See DEVELOPMENT.md for historical scope and earlier checkpoints.
+- Four player slots per character. The PIN and master switch are shared across those slots. New slots start with Little Adventurer. Switch slots under Parents → Family tools.
+- Optional eight-digit recovery code. Store it separately. A successful reset consumes it. The PIN and recovery code discourage casual edits only. Anyone with file access can change the data or disable the addon.
+- One local rules backup per player. Restoring it replaces rules, trusted names and phrases. It cannot recover a lost file.
+- Incoming display filters for supported chat frames. The game still receives messages. Unreadable message text can escape content checks. Other addons can display messages. There is no outgoing filter.
+- Time, spending, social and PvP prompts are advisory. The gold threshold is shown to the player, with no transaction tracking. Time is approximate while enabled. Break timing starts again on reload or slot switch. The daily exception postpones daily warnings for 15 minutes of this session only.
+- Aggregate filter counts can include duplicate callbacks. No chat history. Report clearing preserves day and week minutes. Retention resets the aggregate period on use, including when a dormant slot returns.
+- The panel uses the supplied emblem, original illustrated textures and native game controls. Exact appearance depends on the game client.
+
+## Verification
+
+Run python3 tests/verify.py from the repository root with Lupa installed. It checks textures, load order and four isolated Lua 5.1 suites. Simulated events cannot verify UI rendering, protected values or client API compatibility. See DEVELOPMENT.md for the first client pass.

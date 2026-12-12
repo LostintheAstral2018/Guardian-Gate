@@ -12,6 +12,8 @@ local function digest(pin,salt)
   for i=1,#(salt..pin) do h=(h*131+(salt..pin):byte(i))%2147483647 end
   return tostring(h)
 end
+G.pinDigest=digest
+G.validPin=validPin
 function G.new(db,clock)
   if type(db)~='table' then db={} end
   local self={db=db,clock=clock,untilTime=0}

@@ -1,30 +1,13 @@
-# Guardian Gate — local development checkpoint 0.1.0-dev
-Lost in the Astral LLC. Target: World of Warcraft Forever 1.60.1, interface 16001; intended build 71346. No live client verification. This is not a release or a substitute for Blizzard account controls.
+# First private beta test
 
-Install the GuardianGate folder in Interface/AddOns and open /ggate. First setup requires matching 4–8 digit PIN fields. Authorize, choose profile, then enable; enabling/disabling relocks settings. A PIN is a local convenience gate only, not cryptographic security. Chat filtering affects supported chat display, not delivery, other addons, or account communications. No message content is collected. Trusted sender entries are local. Breaks are advisory and current session only. The supplied LITA symbol is included. UI is a preliminary functional panel, not final art direction.
+Use a disposable test character. Keep account controls in place. No real purchases or personal information are needed.
 
-## Evidence
-Run `texlua tests/core.lua`, `texlua tests/client.lua`, `texluac -p GuardianGate/Core.lua GuardianGate/Client.lua`. Lua runtime is TeX Lua, not the live WoW Lua 5.1 environment. Mock tests do not establish compatibility. References: https://warcraft.wiki.gg/wiki/API_ChatFrame_AddMessageEventFilter and https://github.com/tjagithub/forever-addons/blob/main/docs/forever-reference.md. Hook registrations are reported as attempts accepted by the API, not proof of coverage.
+1. Enable Guardian Gate at login. Confirm the emblem, gate and drake textures are upright. Check text and button edges at normal and large scale.
+2. Try a mismatched PIN, then set a test PIN. Select a preset and review other filters. Close before saving and reopen with /ggate. Expect a PIN prompt.
+3. Save and hand over. Check that My rules reflects the selected options. Reload before and after finishing the child guide. Only the unfinished guide should repeat.
+4. Open Parents with the PIN. Wait over two minutes with a field filled. Expect an empty locked prompt. Check player switching, backup, restore and recovery using disposable codes.
+5. Check public chat, trusted and untrusted whispers and guild chat with a consenting tester. Compare the standard chat frame with any custom one. Check Diagnostics for unavailable hooks. Confirm the other player still receives outgoing messages.
+6. Set a five-minute break reminder. Open a vendor without purchasing. Verify both reminders and confirm clearing a report leaves the day count intact.
+7. Open Help and Adventure guide. Confirm that they give local guidance and send nothing.
 
-## Approved scope / open work
-1. Parent administration: setup, unlock, cooldown, persistent mode, automatic relock implemented; PIN change/recovery, backup, sibling/shared profiles and exceptions open.
-2. Age profiles: four presets, public/whisper toggles and reminder intervals; broader controls open.
-3. Communication: six display hooks, trusted whispers; content classification, other surfaces, and restricted-value behavior in client open.
-4. Social safety: trusted whisper list and basic help; invitation and reporting flows open.
-5. Financial safety: open.
-6. Gameplay/content: open.
-7. Playtime: advisory break prompt only; schedules, accounting and native controls guidance open.
-8. Wellbeing: basic physical break reminder; broader modules open.
-9. Accessibility: open.
-10. Safety center: two simple help actions; broader flows open.
-11. Reporting: open; no conversation logs by default.
-12. Education: basic help text only; curriculum open.
-13. Parent center: basic functional panel; final visual and navigation design open.
-14. Integrity: basic saved-variable initialization, authorization and hook registration guards; corruption, migration, diagnostics and performance testing open.
-
-Next checkpoint: extend policy and persistence model, investigate exact client-supported event surfaces and safe failure signaling, improve UI and coverage. No GitHub publication until release quality gate; Charlie owns CurseForge; Scott owns live testing. No GitHub Actions. Owner of development: assistant, within active sessions only.
-
-## Checkpoint 0.2.0-dev
-Extends the previous source without replacing its parent-authorization engine. Added 15 attempted chat display hooks, configurable channel and literal phrase filters, limited URL/contact/scam heuristics, advisory invitation/trade/vendor/auction/mail/zone events, daily/weekly play minutes and permitted-hour reminders, editable break interval, locally stored aggregate counters, authorization-gated report display and UI scaling. Schedule hours use client local date/time and equal start/end means all day. Counters count filter invocations, not unique messages; minute accounting is approximate and only while protection is active. Event availability and restricted-value behavior remain unverified in live WoW. No real enforcement of activity, spending, or play limits. No outgoing filtering. No conversation text persisted.
-
-Verification: `texlua tests/core.lua`, `texlua tests/policies.lua`, `texlua tests/client.lua`, `texluac -p GuardianGate/Core.lua GuardianGate/Policies.lua GuardianGate/Client.lua`. Mock tests cover selected flows only. The extra policies panel and event advisories have not been visually or live-client tested. Known open work: complete all 14 approved areas; PIN change/recovery, family profiles and temporary exceptions, fuller communication safety, interaction restrictions where feasible, spending thresholds, content policies, robust time accounting, wellbeing/education/safety center, accessibility, reporting retention, interface design, API availability diagnostics, security review and release packaging. No beta release or GitHub publication. Next: confirm API/event surface against public source, implement remaining policy families and safety center, then test full UI journeys and validate packaged build. Previous checkpoint remains available.
+Record the client build, first failing step, actual result and any Lua error. Omit PINs, names and private messages. Recheck failed steps after repair. Keep the repository private during the test.
