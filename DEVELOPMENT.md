@@ -10,4 +10,4 @@ Use a disposable test character. Keep account controls in place. No real purchas
 6. Set a five-minute break reminder. Open a vendor without purchasing. Verify both reminders and confirm clearing a report leaves the day count intact.
 7. Open Help and Adventure guide. Confirm that they give local guidance and send nothing.
 
-Record the client build, first failing step, actual result and any Lua error. Omit PINs, names and private messages. Recheck failed steps after repair. Keep the repository private during the test.
+Record the client build, first failing step, actual result and any Lua error. Omit PINs, names and private messages. Recheck failed steps after repair. The source may be visible during testing. Record the live client result separately from any release decision.
