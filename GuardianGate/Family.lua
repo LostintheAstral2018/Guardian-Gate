@@ -44,6 +44,7 @@ function G.new(saved,clock)
  function s:switch(idx)
   if not self:authorized() or not G.profiles[idx] or idx==db.slot then return false end
   local old=rules(db)
+  old.stage=db.stage
   old.stats=copy(db.stats,'counter')
   old.backup=db.backup; old.reportStart=db.reportStart
   db.slots[db.slot]=old
@@ -56,7 +57,7 @@ function G.new(saved,clock)
   db.stats.today=db.stats.today or 0
   db.stats.thisWeek=db.stats.thisWeek or 0
   db.backup=new.backup; db.reportStart=new.reportStart; self:expireReport()
-  db.stage='intro'
+  db.stage=new.stage=='ready' and 'ready' or 'intro'
   self.extension=nil
   self:lock()
   return true

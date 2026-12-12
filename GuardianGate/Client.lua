@@ -243,7 +243,7 @@ draw=function(dest)
   for i=1,4 do
    local idx=i
    if idx~=db.slot then btn('Player '..idx,140+45*i,function()
-    if state:switch(idx) then minute=0; calendar(); resetTimer(); draw('intro') end
+    if state:switch(idx) then minute=0; calendar(); resetTimer(); draw(home()) end
    end) end
   end
   back('family')
